@@ -543,6 +543,24 @@
     letter-spacing:.03em;
   }
 
+  /* hidden link to personal gallery — looks like plain text until hovered */
+  a.secret,
+  a.secret:hover,
+  a.secret:focus,
+  a.secret:active,
+  a.secret:visited{
+    color:inherit;
+    font:inherit;
+    letter-spacing:inherit;
+    text-decoration:none;
+    cursor:default;
+    outline:none;
+    -webkit-tap-highlight-color:transparent;
+    display:inline-block;
+    padding:6px 3px;
+    margin:-6px -3px;
+  }
+
   .cta-row{ display:flex; gap:12px; margin-top:30px; flex-wrap:wrap; }
   .btn{
     display:inline-flex;
@@ -917,7 +935,7 @@
   <footer>
     <div class="specbar" aria-hidden="true"></div>
     <div class="footer-row mono">
-      <span>M. ZIDAN ALFAREZA · CHEMIST</span>
+      <span>M. <a class="secret" href="./gallery.html" aria-label="Personal photo collection">ZIDAN</a> ALFAREZA · CHEMIST</span>
       <span>MAJALENGKA, INDONESIA · 2026</span>
     </div>
   </footer>
