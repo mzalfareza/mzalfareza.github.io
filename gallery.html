@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Off the clock — M. Zidan Alfareza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0912;
+    --bg-raised:#131020;
+    --line:#2a2440;
+    --text:#eeecf7;
+    --text-soft:#a9a3c2;
+    --text-faint:#6b6588;
+    --violet:#a855f7;
+    --violet-soft:#8b5cf6;
+    --cyan:#22d3ee;
+    --pink:#f472b6;
+    --green:#4ade80;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      repeating-linear-gradient(0deg, rgba(168,85,247,.05) 0, rgba(168,85,247,.05) 1px, transparent 1px, transparent 44px),
+      repeating-linear-gradient(90deg, rgba(168,85,247,.05) 0, rgba(168,85,247,.05) 1px, transparent 1px, transparent 44px),
+      var(--bg);
+    color:var(--text);
+    font-family:'Sora', -apple-system, sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    position:relative;
+    min-height:100vh;
+  }
+  .mono{ font-family:'JetBrains Mono', ui-monospace, monospace; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-delay:0s !important; transition-duration:0.01ms !important;}
+  }
+
+  /* aurora glow */
+  .aurora, .aurora-2{ position:fixed; border-radius:50%; pointer-events:none; z-index:0; }
+  .aurora{
+    top:-25%; left:-15%; width:70vw; height:70vw; max-width:900px; max-height:900px;
+    filter:blur(120px); opacity:.22;
+    background:radial-gradient(circle, var(--violet) 0%, transparent 70%);
+  }
+  .aurora-2{
+    bottom:-20%; right:-15%; width:60vw; height:60vw; max-width:760px; max-height:760px;
+    filter:blur(130px); opacity:.14;
+    background:radial-gradient(circle, var(--cyan) 0%, transparent 70%);
+  }
+
+  .sheet{ position:relative; z-index:1; max-width:1040px; margin:0 auto; padding:48px 28px 72px; }
+
+  .back{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:12px; letter-spacing:.06em;
+    color:var(--text-soft); text-decoration:none;
+    padding:8px 14px; border:1px solid var(--line); border-radius:999px;
+    background:var(--bg-raised);
+    transition:border-color .15s ease, color .15s ease;
+  }
+  .back:hover{ border-color:var(--violet-soft); color:var(--text); }
+
+  .status-row{ display:flex; align-items:center; gap:10px; margin:44px 0 18px; }
+  .dot{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--pink); box-shadow:0 0 8px var(--pink);
+    animation:pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:.4;} }
+  .status-row .mono{ font-size:12px; letter-spacing:.08em; color:var(--text-faint); }
+
+  h1{
+    font-weight:800;
+    font-size:clamp(34px,6vw,54px);
+    line-height:1.05; letter-spacing:-0.02em;
+    margin:0 0 12px;
+    background:linear-gradient(120deg, #fff 20%, var(--violet-soft) 60%, var(--pink) 100%);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .lede{ color:var(--text-soft); font-size:16px; max-width:52ch; margin:0 0 40px; }
+
+  /* gallery grid (masonry via columns) */
+  .grid{ columns:3 260px; column-gap:16px; }
+  .frame{
+    position:relative;
+    display:block; width:100%;
+    break-inside:avoid;
+    margin:0 0 16px; padding:0;
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+    background:var(--bg-raised);
+    cursor:pointer;
+    font-family:inherit; color:inherit;
+    opacity:0; transform:translateY(14px);
+    animation:rise .6s ease-out forwards;
+    transition:border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+  }
+  @keyframes rise{ to{ opacity:1; transform:translateY(0); } }
+  .frame:hover{
+    border-color:var(--violet-soft);
+    box-shadow:0 10px 34px rgba(168,85,247,.22);
+    transform:translateY(-3px);
+  }
+  .frame img{ display:block; width:100%; height:auto; transition:transform .35s ease; }
+  .frame:hover img{ transform:scale(1.03); }
+  .frame .tag{
+    position:absolute; left:10px; bottom:10px;
+    font-size:10.5px; letter-spacing:.06em;
+    color:#fff; background:rgba(10,9,18,.7);
+    border:1px solid rgba(255,255,255,.14);
+    padding:4px 9px; border-radius:5px;
+  }
+
+  footer{ margin-top:56px; }
+  .specbar{
+    height:10px; border-radius:999px; opacity:.85; margin-bottom:16px;
+    background:linear-gradient(90deg,#7c3aed 0%,#a855f7 20%,#22d3ee 45%,#4ade80 65%,#facc15 82%,#f472b6 100%);
+  }
+  .footer-row{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    font-size:11px; color:var(--text-faint); letter-spacing:.03em;
+  }
+  .footer-row a{ color:var(--text-soft); text-decoration:none; }
+  .footer-row a:hover{ color:var(--violet); }
+
+  /* lightbox */
+  .lightbox{
+    position:fixed; inset:0; z-index:50;
+    background:rgba(6,5,10,.92); backdrop-filter:blur(6px);
+    display:none; align-items:center; justify-content:center;
+    padding:20px;
+  }
+  .lightbox.open{ display:flex; }
+  .lb-inner{ position:relative; max-width:min(92vw,1000px); max-height:92vh; display:flex; flex-direction:column; align-items:center; gap:12px; }
+  .lb-inner img{
+    max-width:100%; max-height:78vh; width:auto; height:auto;
+    border-radius:10px; border:1px solid var(--line);
+    box-shadow:0 0 60px rgba(168,85,247,.25);
+  }
+  .lb-meta{ font-size:12px; color:var(--text-soft); text-align:center; }
+  .lb-meta .mono{ color:var(--violet-soft); letter-spacing:.06em; }
+  .lb-btn{
+    position:absolute; top:50%; transform:translateY(-50%);
+    width:42px; height:42px; border-radius:50%;
+    background:rgba(19,16,32,.85); border:1px solid var(--line);
+    color:var(--text); font-size:18px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition:border-color .15s ease, color .15s ease;
+  }
+  .lb-btn:hover{ border-color:var(--violet-soft); color:var(--violet-soft); }
+  .lb-prev{ left:14px; } .lb-next{ right:14px; }
+  .lb-close{ top:18px; right:18px; transform:none; }
+  @media (max-width:640px){
+    .sheet{ padding:32px 16px 56px; }
+    .lb-prev{ left:6px; } .lb-next{ right:6px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="aurora"></div>
+<div class="aurora-2"></div>
+
+<div class="sheet">
+
+  <a class="back mono" href="./index.html">← BACK TO PROFILE</a>
+
+  <div class="status-row">
+    <span class="dot"></span>
+    <span class="mono">OFF-DUTY LOG — PERSONAL COLLECTION</span>
+  </div>
+
+  <h1>Off the clock</h1>
+  <p class="lede">A small collection of moments from outside the lab.</p>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    <div class="specbar" aria-hidden="true"></div>
+    <div class="footer-row mono">
+      <span>M. ZIDAN ALFAREZA</span>
+      <a href="./index.html">RETURN TO PORTFOLIO →</a>
+    </div>
+  </footer>
+
+</div>
+
+<div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLb()">
+  <button class="lb-btn lb-close" onclick="closeLb()" aria-label="Close">✕</button>
+  <button class="lb-btn lb-prev" onclick="step(-1)" aria-label="Previous photo">‹</button>
+  <div class="lb-inner">
+    <img id="lbImg" src="" alt="">
+    <div class="lb-meta"><span class="mono" id="lbCount"></span><span id="lbCaption"></span></div>
+  </div>
+  <button class="lb-btn lb-next" onclick="step(1)" aria-label="Next photo">›</button>
+</div>
+
+<script>
+  /* ============================================================
+     TAMBAH FOTO BARU:
+     1. Taruh file fotonya di folder "photos/"
+     2. Tambah 1 baris baru di daftar di bawah ini
+        (caption boleh dikosongin)
+     ============================================================ */
+  const photos = [
+    { src: 'photos/foto-01.jpg', caption: '' },
+    { src: 'photos/foto-02.jpg', caption: '' },
+    { src: 'photos/foto-03.jpg', caption: '' }
+  ];
+
+  const pad = n => String(n).padStart(2, '0');
+  const grid = document.getElementById('grid');
+
+  photos.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.className = 'frame';
+    b.style.animationDelay = (i * 0.12) + 's';
+    b.setAttribute('aria-label', 'Open photo ' + (i + 1));
+    b.innerHTML =
+      '<img loading="lazy" src="' + p.src + '" alt="' + (p.caption || 'Personal photo ' + (i + 1)) + '">' +
+      '<span class="tag mono">FRAME ' + pad(i + 1) + '</span>';
+    b.addEventListener('click', () => openLb(i));
+    grid.appendChild(b);
+  });
+
+  let current = 0;
+  const lb = document.getElementById('lightbox');
+
+  function render(){
+    const p = photos[current];
+    document.getElementById('lbImg').src = p.src;
+    document.getElementById('lbImg').alt = p.caption || 'Personal photo ' + (current + 1);
+    document.getElementById('lbCount').textContent = 'FRAME ' + pad(current + 1) + ' / ' + pad(photos.length);
+    document.getElementById('lbCaption').textContent = p.caption ? '  ·  ' + p.caption : '';
+  }
+  function openLb(i){ current = i; render(); lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeLb(){ lb.classList.remove('open'); document.body.style.overflow = ''; }
+  function step(d){ current = (current + d + photos.length) % photos.length; render(); }
+
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowRight') step(1);
+    if (e.key === 'ArrowLeft') step(-1);
+  });
+</script>
+</body>
+</html>
